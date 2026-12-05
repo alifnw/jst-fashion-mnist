@@ -1,0 +1,9 @@
+# Dataset kompetisi berukuran besar (>100 MB) dan tidak di-push ke GitHub
+data/*.csv
+!data/.gitkeep
+
+# Cache & environment Python/Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
