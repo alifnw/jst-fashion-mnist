@@ -8,13 +8,14 @@ Sumber Terukur: [notebooks/JST_Fashion_MNIST_Competition.ipynb](../notebooks/JST
 
 ## 1. Riwayat Submission (`submissions/`)
 
-| Sub-ID | File Submission | Model / Experiment ID | Fitur | Val Acc | Val Macro-F1 | Val Log-Loss (NLL) | Ukuran | Distribusi Kelas Test (Min–Max) | Catatan |
+| Sub-ID | File Submission | Model / Experiment ID | Fitur | CV / Val Acc | Val Macro-F1 | Val Log-Loss (NLL) | Public LB (30%) | Distribusi Kelas Test (Min–Max) | Catatan |
 | :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `SUB-01` | *(Diperbarui oleh SUB-02)* | `MLP-Backprop (5-View Shift-TTA)` *(notebook v1)* | `Aligned+Sobel (1568)` | `0.8990` | `0.8985` | — | `68,899 B` | `883–1,057` | Baseline awal MLP-Sobel sebelum upgrade `HOG + ELM-LRF + ResMLP` |
-| `SUB-02` | [`submissions/submission_exp54_grand_ens_b.csv`](../submissions/submission_exp54_grand_ens_b.csv) | `EXP-54`: `Grand Ens-B (Full 6-Model Diverse)` | `HOG+LRF+Sobel` | `0.9212` | `0.9210` | `0.3091` | `68,899 B` | `961–1,027` | Paduan 6 model; NLL sedikit terangkat oleh bobot probabilitas ELM (`0.75`) |
-| **`SUB-03`** | **[`submissions/submission_exp52_lrf_resmlp.csv`](../submissions/submission_exp52_lrf_resmlp.csv)** | **`EXP-52`: `LRF-ResMLP 512-Res (Mixup+EMA)`** | **`LRF+HOG (5216)`** | **`0.9218`** | **`0.9218`** | **`0.2899`** | **`68,899 B`** | **`982–1,024`** | **Peringkat #1 Leaderboard; direproduksi identik oleh `scripts/generate_exp52_submission.py`** |
+| `SUB-01` | *(Diperbarui oleh SUB-02)* | `MLP-Backprop (5-View Shift-TTA)` *(notebook v1)* | `Aligned+Sobel (1568)` | `0.8990` *(10% val)* | `0.8985` | — | — | `883–1,057` | Baseline awal MLP-Sobel sebelum upgrade `HOG + ELM-LRF + ResMLP` |
+| `SUB-02` | [`submissions/submission_exp54_grand_ens_b.csv`](../submissions/submission_exp54_grand_ens_b.csv) | `EXP-54`: `Grand Ens-B (Full 6-Model Diverse)` | `HOG+LRF+Sobel` | `0.9212` *(10% val)* | `0.9210` | `0.3091` | **`0.91333`** | `961–1,027` | Paduan 6 model; generalisasi LB lebih baik dari `EXP-52` karena memuat `Shift-TTA` |
+| `SUB-03` | [`submissions/submission_exp52_lrf_resmlp.csv`](../submissions/submission_exp52_lrf_resmlp.csv) | `EXP-52`: `LRF-ResMLP 512-Res (Mixup+EMA)` | `LRF+HOG (5216)` | `0.9218` *(10% val)* | `0.9218` | `0.2899` | `0.91166` | `982–1,024` | Turun `-1.01%` di LB: tanpa *shift aug*, tanpa *TTA*, dan *selection bias* 1 split 6k |
+| **`SUB-04`** | **[`submissions/submission_exp55_5fold_grandmaster.csv`](../submissions/submission_exp55_5fold_grandmaster.csv)** | **`EXP-55`: `5-Fold Blend-A (15-Model Backprop + 5-ShiftTTA)`** | **`4-Paper Unified (12244)`** | **`0.92248`** *(60k OOF)* | **`0.92240`** | **`0.27212`** | *Pending* | **`968–1,022`** | **Zero early-stopping bias, 5-Fold CV penuh (100% data latih), 5-Shift training + 5-Shift TTA (dijalankan di `node580`)** |
 
-> **Catatan Audit Submission:** Ketiga submission memiliki tepat `10.000` baris, kolom `['id', 'label']`, `dtype=int64`, `0` nilai `NaN`, dan urutan `id` identik dengan `data/raw/sample_submission.csv`.
+> **Audit Val-to-LB Gap (6 Des 2026):** *Adversarial validation* antara `train.csv` dan `test.csv` menghasilkan akurasi `0.5052` (distribusi identik, estimasi derau $\sigma_{\text{train}} = 12.213$ vs $\sigma_{\text{test}} = 12.244$). Penurunan `EXP-52` di Public LB (`0.9218 → 0.91166`) dipicu oleh *single-split best-epoch selection bias*, ketiadaan augmentasi geser & TTA, serta pemakaian hanya 90% data latih. Seluruh eksperimen mulai `EXP-55` menggunakan **5-Fold Stratified OOF (60.000 sampel)** dan **bobot akhir EMA** tanpa *cherry-picking* epoch.
 
 ---
 
@@ -120,3 +121,35 @@ Sumber Terukur: [notebooks/JST_Fashion_MNIST_Competition.ipynb](../notebooks/JST
 | **`EXP-52`** | **`LRF-ResMLP 512-Res (Mixup+EMA)`** | **`LRF+HOG (5216)`** | **`0.9218`** | **`0.9218`** | `0.2899` | `381.3` | **Peringkat #1 Leaderboard (Best ep 33)** |
 | `EXP-53` | `Grand Ens-A (ResMLP-A+B + LRF-MLP)` | `Multi-View HOG+LRF` | `0.9198` | `0.9198` | **`0.2702`** | `1589.1` | Kalibrasi probabilitas (NLL) terbaik |
 | `EXP-54` | `Grand Ens-B (Full 6-Model Diverse)` | `HOG+LRF+Sobel` | `0.9212` | `0.9210` | `0.3091` | `1589.1` | Paduan 6 model heterogen |
+
+---
+
+## 4. Eksperimen Lanjutan Berbasis Literatur (`scripts/` — 5-Fold Stratified CV di `node580`)
+
+### 4.1 Screening Representasi Fitur Berbasis Paper (`scripts/exp_track1_features.py`, Fold-0: `48k/12k`)
+
+| Referensi Paper | Fitur (Pure-NumPy) | Dimensi | Linear Ridge (12k Val) | `ELM(6000)` (12k Val) |
+| :--- | :--- | :---: | :---: | :---: |
+| Coates, Ng & Lee (AISTATS 2011) | `Coates-Ng ZCA Patch K-Means (K=96, 4×4 pool)` | `3,072` | `0.8805` | `0.8908` |
+| Bruna & Mallat (IEEE TPAMI 2013) | `Multi-Scale 2D Gabor 7×7 Modulus` | `3,136` | `0.8781` | `0.8952` |
+| Coates-Ng + Dalal & Triggs (2005) | `Coates-Ng ZCA + HOG 4×4` | `4,368` | `0.8890` | `0.8951` |
+| Gabungan 3 Paper | `Coates-Ng ZCA + Gabor 7×7 + HOG 4×4` | `7,504` | `0.8925` | `0.8957` |
+
+### 4.2 `EXP-55`: 5-Fold Parallel Multi-Shift Grandmaster Pipeline (`scripts/exp_5fold_grandmaster.py`)
+
+Dijalankan penuh pada **AMD EPYC 7742 (256 threads)** di `node580-ai-hub.ub.ac.id` (`53m 43s` total *wall-clock* untuk 5 *shift views* + 20 model *pure-NumPy*):
+- **Fitur 4-Paper Terpadu (`12,244` dimensi × 5 *exact image-level shifts*: pusat + `±1 px`)**: *Soft-Denoised Sharp Bilinear Alignment* (`784`) + *1st/2nd-Order Complex Gabor Scattering* (`1,824`) + *Multi-Scale Signed-Phase PCANet `3×3` & `5×5`* (`3,920`) + *Coates-Ng ZCA `K=128`* (`4,096`) + *Multi-Scale HOG `4×4` & `7×7`* (`1,620`).
+- **Protokol Anti-Overfitting**: *StandardScaler* di-*fit* ketat per fold; tiap epoch melatih model pada *shift view* acak + *Mixup* ($\alpha=0.3$) + *Gaussian feature noise* + *AdamW* + *Weight EMA*; evaluasi memakai **bobot akhir EMA (nol *early-stopping bias*)** + **5-View Image-Level Shift-TTA**.
+
+| Model / Blend (`EXP-55`, 60.000-Sample OOF) | Fold 0 | Fold 1 | Fold 2 | Fold 3 | Fold 4 | **60k OOF Acc** | **Macro-F1** | **OOF NLL** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `5-Fold ResMLP-LReLU (w=768, 5-ShiftTTA)` | `0.9177` | `0.9208` | `0.9221` | `0.9236` | `0.9193` | `0.92068` | `0.92053` | `0.28399` |
+| `5-Fold ResMLP-SiLU (w=768, 5-ShiftTTA)` | `0.9178` | `0.9223` | `0.9233` | `0.9255` | `0.9225` | `0.92230` | `0.92219` | `0.27691` |
+| `5-Fold WideMLP-SiLU (1024-512-256, 5-TTA)` | `0.9177` | `0.9228` | `0.9207` | `0.9257` | `0.9222` | `0.92183` | `0.92178` | **`0.26415`** |
+| `5-Fold MultiShift-ELM (H=8000, T=8.0, 240k/fold)` | `0.8988` | `0.9035` | `0.9055` | `0.9081` | `0.9025` | `0.90367` | `0.90291` | `0.30648` |
+| **`Blend-A (15-Model Backprop Equal: 1/3 each)`** *(SUB-04)* | — | — | — | — | — | **`0.92248`** | **`0.92240`** | `0.27212` |
+| `Blend-B (0.35 M1 + 0.35 M2 + 0.25 M3 + 0.05 ELM)` | — | — | — | — | — | `0.92232` | `0.92221` | `0.27131` |
+| `Blend-C (0.33 M1 + 0.33 M2 + 0.24 M3 + 0.10 ELM)` | — | — | — | — | — | `0.92238` | `0.92225` | `0.26968` |
+| `Blend-D (0.30 M1 + 0.30 M2 + 0.25 M3 + 0.15 ELM)` | — | — | — | — | — | `0.92230` | `0.92212` | `0.26805` |
+
+- **Artefak Tersimpan di `node580`:** `data/processed/grandmaster_5fold/fold_{0..4}_preds.npz` (siap langsung di-*blend* dengan cabang Pure-NumPy 2D CNN `EXP-56` tanpa melatih ulang `EXP-55`).
