@@ -1,8 +1,10 @@
 # Experiment & Submission History Log
 
-Proyek: **Klasifikasi Fashion-MNIST Terdegradasi (*Pure-NumPy JST*, CIF65318 · FILKOM UB)**  
-Protokol Validasi: **Stratified 90/10 Hold-Out** (`54.000` train / `6.000` validation, `600` sampel/kelas, `SEED = 42`)  
-Sumber Terukur: [notebooks/JST_Fashion_MNIST_Competition.ipynb](../notebooks/JST_Fashion_MNIST_Competition.ipynb)
+**Tim:** `245150200111066_245150200111072_245150207111065` (Kaggle: `0111066_0111072_7111065`)  
+**Anggota:** Alif Negifta Wibawaputra (`245150200111066`), Adidharma Dewabrata (`245150200111072`), Neval Pradipta Harimurti (`245150207111065`)  
+**Proyek:** Klasifikasi Fashion-MNIST Terdegradasi (*Pure-NumPy JST*, CIF65318 · FILKOM UB)  
+**Protokol Validasi:** Stratified 90/10 Hold-Out (`54.000` train / `6.000` val, `EXP-01..54`) & Stratified 5-Fold OOF CV (`60.000` sampel, `EXP-55`) · `SEED = 42`  
+**Sumber Terukur:** [notebooks/JST_Fashion_MNIST_Competition.ipynb](../notebooks/JST_Fashion_MNIST_Competition.ipynb) · [Deklarasi AI](AI_DECLARATION.md)
 
 ---
 
