@@ -1,5 +1,9 @@
 """
 Track 2 Research Experiment (Optimized NHWC): Pure-NumPy 2D Residual CNN
+Team: 245150200111066_245150200111072_245150207111065 (Kaggle: 0111066_0111072_7111065)
+[DEKLARASI PENGGUNAAN AI - CIF65318]: Implementasi arsitektur eksperimental pure-NumPy
+(`Conv2D3x3NHWC`, `BatchNorm2DNHWC`, `MaxPool2x2NHWC`, `NumPyResCNN`, forward/backward/AdamW+EMA)
+disusun dengan bantuan AI Generatif dan diverifikasi oleh tim.
 - Memory layout: NHWC (N, H, W, C) with contiguous 9-slice im2col / col2im + OpenBLAS SGEMM (~5x faster than NCHW transpose)
 - Architecture (trained directly on RAW unblurred 28x28 images):
     Block 1 (28x28): Conv3x3(1->24)  -> BN -> LReLU -> MaxPool2x2 -> (14x14, 24)

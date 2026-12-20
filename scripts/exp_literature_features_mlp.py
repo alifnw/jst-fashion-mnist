@@ -1,5 +1,8 @@
 """
 Literature-Backed Pure-NumPy Vision Feature & JST Benchmark (Fold-0: 48,000 train / 12,000 val, SEED=42)
+Team: 245150200111066_245150200111072_245150207111065 (Kaggle: 0111066_0111072_7111065)
+[DEKLARASI PENGGUNAAN AI - CIF65318]: Skrip eksperimen ini (ekstraksi fitur Gabor/PCANet/ZCA/HOG
+serta pelatihan `NumPyResMLP` & `NumPyELM`) disusun dengan bantuan AI Generatif dan diverifikasi oleh tim.
 Implements four seminal papers in 100% pure NumPy:
   1. Bruna & Mallat (IEEE TPAMI 2013): 1st & 2nd-Order 2D Gabor Wavelet Scattering (energy modulus)
   2. Coates, Ng & Lee (AISTATS 2011): ZCA-Whitened Patch Spherical K-Means Dictionary + Soft-Thresholding

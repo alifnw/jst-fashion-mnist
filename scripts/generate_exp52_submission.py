@@ -1,4 +1,16 @@
-"""Reproducible standalone script to train EXP-52 (LRF-ResMLP) and export submission CSV."""
+"""
+Reproducible standalone script to train EXP-52 (LRF-ResMLP) and export submission CSV.
+
+Team: 245150200111066_245150200111072_245150207111065 (Kaggle: 0111066_0111072_7111065)
+  - Alif Negifta Wibawaputra (245150200111066)
+  - Adidharma Dewabrata (245150200111072)
+  - Neval Pradipta Harimurti (245150207111065)
+
+[DEKLARASI PENGGUNAAN AI - CIF65318]:
+Skrip ini memanggil implementasi inti JST (`NumPyResMLP` — inisialisasi bobot, forward pass,
+Mixup loss, backpropagation gradien, AdamW, Weight EMA) dan ekstraktor fitur LRF/HOG dari
+paket `src/` yang disusun dengan bantuan AI Generatif serta diverifikasi penuh oleh tim.
+"""
 
 import copy
 import sys

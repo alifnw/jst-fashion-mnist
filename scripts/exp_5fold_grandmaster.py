@@ -2,6 +2,18 @@
 5-Fold Stratified Pure-NumPy Grandmaster Pipeline (Designed for Multi-Core Server / node580)
 100% Pure-NumPy JST — Strict CIF65318 Rule Compliance (no PyTorch/TF/Keras/CuPy/non-JST models).
 
+Team: 245150200111066_245150200111072_245150207111065 (Kaggle: 0111066_0111072_7111065)
+  - Alif Negifta Wibawaputra (245150200111066)
+  - Adidharma Dewabrata (245150200111072)
+  - Neval Pradipta Harimurti (245150207111065)
+
+[DEKLARASI PENGGUNAAN AI - CIF65318]:
+Implementasi inti algoritma JST dalam skrip ini (`NumPyWideMLPEMA`, `NumPyResMLP`, dan
+`MultiShift-ELM` — meliputi inisialisasi bobot, forward pass, loss, komputasi gradien,
+backpropagation, BatchNorm, AdamW, EMA, dan Ridge solver) serta ekstraktor fitur berbasis
+literatur (Gabor Scattering, PCANet, Coates-Ng ZCA, HOG) disusun dengan bantuan AI Generatif
+dan telah ditinjau, diuji, serta dipahami penuh oleh seluruh anggota tim.
+
 Literature-Backed Feature Suite (extracted across 5 exact image-level shifts: center + ±1 px):
   1. Soft-Denoised Sharp Bilinear CoM Alignment (preserves fine garment edges)
   2. Bruna & Mallat (IEEE TPAMI 2013): 1st & 2nd-Order 2D Complex Gabor Wavelet Scattering (5x5 & 7x7)

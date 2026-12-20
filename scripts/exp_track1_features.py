@@ -1,5 +1,8 @@
 """
 Track 1 Research Experiment: Literature-backed unsupervised feature extractors in pure NumPy
+Team: 245150200111066_245150200111072_245150207111065 (Kaggle: 0111066_0111072_7111065)
+[DEKLARASI PENGGUNAAN AI - CIF65318]: Skrip benchmarking fitur Coates-Ng ZCA, Gabor, & HOG dengan
+Ridge/NumPyELM ini disusun dengan bantuan AI Generatif dan diverifikasi oleh tim.
 1. Coates, Ng & Lee (AISTATS 2011): ZCA-Whitened Patch Spherical K-Means + Soft-Threshold Encoding + Spatial Pooling
 2. Chan et al. (IEEE TIP 2015): PCANet-style learned patch filters + ReLU(+/-) + Spatial Pooling
 3. Multi-Scale 2D Gabor Filter Bank + Sharp-Aligned HOG
