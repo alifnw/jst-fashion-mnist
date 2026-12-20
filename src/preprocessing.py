@@ -1,4 +1,11 @@
-"""Pure-NumPy image denoising, alignment, Sobel, HOG, and ELM-LRF feature extractors."""
+"""
+Pure-NumPy image denoising, alignment, Sobel, HOG, and ELM-LRF feature extractors.
+
+Team: 245150200111066_245150200111072_245150207111065 (Kaggle: 0111066_0111072_7111065)
+[DEKLARASI AI - CIF65318]: Fungsi utilitas praproses citra & ekstraksi fitur (Gaussian blur,
+sub-pixel bilinear CoM alignment, Sobel, HOG 4x4, dan filter ortogonal SVD ELM-LRF) disusun
+dengan bantuan AI Generatif dan telah diverifikasi oleh tim.
+"""
 
 import numpy as np
 

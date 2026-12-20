@@ -1,4 +1,18 @@
-"""Pure-NumPy JST model implementations (Perceptron, Adaline, LVQ, ELM, MLP, ResMLP)."""
+"""
+Pure-NumPy JST model implementations (Perceptron, Adaline, LVQ, ELM, MLP, ResMLP).
+
+Team: 245150200111066_245150200111072_245150207111065 (Kaggle: 0111066_0111072_7111065)
+  - Alif Negifta Wibawaputra (245150200111066)
+  - Adidharma Dewabrata (245150200111072)
+  - Neval Pradipta Harimurti (245150207111065)
+
+[DEKLARASI PENGGUNAAN AI - CIF65318]:
+Seluruh kelas inti JST pada modul ini (`NumPyPerceptron`, `NumPyAdaline`, `NumPyLVQ`, `NumPyELM`,
+`NumPyMLP`, dan `NumPyResMLP` — mencakup inisialisasi bobot, forward pass, perhitungan loss/error,
+komputasi gradien, backpropagation/aturan delta/Ridge solver, BatchNorm, AdamW, dan EMA) disusun
+dengan bantuan AI Generatif sebagai asisten pemrograman dan telah ditinjau, diuji, serta dipahami
+oleh seluruh anggota tim.
+"""
 
 import copy
 import numpy as np

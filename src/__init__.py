@@ -1,4 +1,15 @@
-"""Pure-NumPy JST package for the CIF65318 Fashion-MNIST competition."""
+"""
+Pure-NumPy JST package for the CIF65318 Fashion-MNIST competition.
+
+Team 245150200111066_245150200111072_245150207111065 (Kaggle: 0111066_0111072_7111065):
+  - Alif Negifta Wibawaputra (245150200111066)
+  - Adidharma Dewabrata (245150200111072)
+  - Neval Pradipta Harimurti (245150207111065)
+
+AI Assistance Declaration (CIF65318):
+  Core NumPy ANN implementations in `src.models` and preprocessing utilities in `src.preprocessing`
+  were developed with generative AI coding assistance and reviewed, verified, and understood by all team members.
+"""
 
 from .config import CLASS_NAMES, SEED, resolve_data_dir, resolve_output_dir
 from .preprocessing import (
